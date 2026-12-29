@@ -50,8 +50,8 @@ solver:
     cab_penalty: 100
     protected_solo_penalty: 150
 joint: {min_rest_hours: 11, max_tries: 30, passes: 2}
-graph: {neighbors: 7, radius_km: 8, timeout_seconds: 2, allow_remote_endpoint: false}
-routing: {osrm_endpoint: "", allow_remote_endpoint: false, timeout_seconds: 3, max_coordinates: 100}
+graph: {neighbors: 7, radius_km: 8, timeout_seconds: 2, allow_remote_endpoint: true}
+routing: {osrm_endpoint: "", allow_remote_endpoint: true, timeout_seconds: 3, max_coordinates: 100}
 distance: {source: estimate}
 repair: {urgent_window_min: 120, auto_apply_urgent: true}
 demo:
