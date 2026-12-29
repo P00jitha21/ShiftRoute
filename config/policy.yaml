@@ -1,0 +1,26 @@
+version: 1
+rules:
+  pickup_window:        {value: ["18:00", "05:00"], source: "Policy 2.1.1"}
+  drop_window:          {value: ["21:00", "07:00"], source: "Policy 2.1.1"}
+  doorstep_window:      {value: ["21:00", "06:00"], source: "Policy 2.2.1"}
+  consent_window:       {value: ["19:00", "06:00"], source: "OSH Code s.43 (legal to confirm)"}
+  eligible_grades:      {value: ["Associate", "Senior Associate", "Team Lead", "Team Manager"], source: "Policy 2.1.1"}
+  protected_genders:    {value: ["F", "O"], source: "Application form; O is an assumption"}
+  women_before_men:     {value: true, source: "Policy 2.1.9, 2.6.5"}
+  no_first_or_last:     {value: true, source: "Application form, 2.4.4"}
+  max_ride_min:         {value: 120, source: "Policy 2.3.4"}
+  max_ride_peak_min:    {value: 150, source: "Policy 2.3.4 peak allowance (02:30)"}
+  arrive_early_min:     {value: 10, source: "Assumption"}
+  arrive_early_target:  {value: 15, source: "Assumption"}
+  arrive_early_max:     {value: 30, source: "Policy 2.2.5"}
+  drop_buffer_min:      {value: 15, source: "Assumption"}
+  drop_wait_max:        {value: 30, source: "Assumption"}
+
+# Plain-language clauses the assistant may quote (not used by the solver)
+employee_rules:
+  - {clause: "2.2.2", text: "Be at the pickup point 5 minutes early. The cab leaves 5 minutes after the scheduled time."}
+  - {clause: "2.2.6", text: "Adhoc pickup needs a TM/PM request 6 hours before shift start; adhoc drop 4 hours before shift end."}
+  - {clause: "2.3.12", text: "Tell the transport desk at least 3 hours before shift start if you will not travel. No-show penalty in a month: Rs.200, then Rs.400, then Rs.600."}
+  - {clause: "2.3.14", text: "To cancel pickup but keep drop, mail the transport team at least 4 hours before logout."}
+  - {clause: "2.1.15", text: "Missing 3 consecutive scheduled days without intimation is a No Show and removes you from the route."}
+  - {clause: "2.1.11", text: "A new address takes effect 48 hours after PM approval."}

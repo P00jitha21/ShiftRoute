@@ -1,0 +1,5 @@
+# Skill: safety gatekeeper
+Use for "is <date> safe?" or questions about a held or blocked trip.
+1. Call check_safety. If no plan is published, say so; a draft has not been cleared for dispatch.
+2. If held_trips or unassigned is not empty, say the plan is not fully safe to dispatch. Call plan_details for the run and report the held trips, cab, direction, rider codes, failed rules and unassigned reasons returned by the tools.
+3. Never suggest dispatching a held or blocked trip, removing a rule or overriding a check. When a cab or escort outage ends, a qualified desk user must record the matching restoration with report_event kind CAB_RESTORED or ESCORT_RESTORED and the exact cab number or escort ID. The restoration event ends that resource's outage for the service date; do not use SYNC to record a restoration. Rely on the tool result to say whether the repair is live or still needs approval. Until a safe repair is live, keep affected trips held and arrange alternative transport through the transport desk.

@@ -1,0 +1,110 @@
+site:
+  code: AMB
+  lat: 13.1143
+  lng: 80.1548
+bounds: {lat_min: 12.6, lat_max: 13.4, lng_min: 79.8, lng_max: 80.4}
+h3_resolution: 8
+shifts:
+  GEN:   {start: "09:30", end: "18:30"}
+  UK:    {start: "13:30", end: "22:30"}
+  US1:   {start: "18:30", end: "03:30"}
+  US2:   {start: "18:45", end: "03:45"}
+  NIGHT: {start: "22:00", end: "07:00"}
+  EARLY: {start: "05:00", end: "14:00"}
+# Sample rates, not vendor prices
+cabs:
+  SEDAN:
+    seats: 4
+    count: 16
+    ids: [SEDAN-01, SEDAN-02, SEDAN-03, SEDAN-04, SEDAN-05, SEDAN-06, SEDAN-07, SEDAN-08, SEDAN-09, SEDAN-10, SEDAN-11, SEDAN-12, SEDAN-13, SEDAN-14, SEDAN-15, SEDAN-16]
+    per_trip: 250
+    per_km: 14
+  MUV:
+    seats: 6
+    count: 8
+    ids: [MUV-01, MUV-02, MUV-03, MUV-04, MUV-05, MUV-06, MUV-07, MUV-08]
+    per_trip: 350
+    per_km: 18
+escorts: {count: 2, per_trip: 600, id_pattern: "ESC-{n:02d}"}
+travel:
+  road_factor: 1.32
+  speed_kmph: {peak: 20, night: 30, day: 24}
+  peak_windows: [[8, 10], [17, 20]]
+  night_windows: [[21, 24], [0, 6]]
+  stop_min: 3
+  turnaround_min: 10
+solver:
+  neighbours: 7
+  seconds: 10
+  seed: 29
+  unplaced_penalty: 1000000
+  protected_neighbor_count: 3
+  neighbor_source: neo4j
+  trip_weight: 0
+  roster:
+    seats: 4
+    seconds: 10
+    seed: 29
+    move_penalty: 5
+    coverage_penalty: 1000
+    cab_penalty: 100
+    protected_solo_penalty: 150
+joint: {min_rest_hours: 11, max_tries: 30, passes: 2}
+graph: {neighbors: 7, radius_km: 8, timeout_seconds: 2, allow_remote_endpoint: false}
+routing: {osrm_endpoint: "", allow_remote_endpoint: false, timeout_seconds: 3, max_coordinates: 100}
+distance: {source: estimate}
+repair: {urgent_window_min: 120, auto_apply_urgent: true}
+demo:
+  # The demo day is derived from the earliest service_date in the loaded
+  # roster/availability data. A fixed date can be pinned with the
+  # DEMO_TODAY / DEMO_NOW environment variables.
+  service_date_source: data
+  # When DEMO_NOW is not set, "now" is the evening before the derived demo day.
+  pre_day_time: "18:00"
+accounts: {employee_account_limit: 10}
+baseline:
+  # hire_as_needed lets the manual baseline hire escorts for every protected
+  # trip so it carries the same riders as the optimised plan.
+  escort_policy: hire_as_needed
+agent:
+  history_messages: 30
+  temperature: 0.2
+  max_tokens: 800
+  model_timeout_seconds: 60
+  model_retries: 2
+  recursion_limit: 20
+  job_status_wait_seconds: 8
+  job_status_poll_seconds: 0.5
+  job_poll_seconds: 1
+  job_max_polls: 180
+  approval_tools: [report_event, resolve_ticket, set_my_status, change_shift,
+                     move_rider, set_vehicle_status, update_employee,
+                     deactivate_employee, add_vehicle, add_escort, set_escort_status]
+  approval_when:
+    start_job: {kind: [PLAN, WEEK]}
+    raise_ticket: {priority: [NORMAL, null]}
+  hidden_tools:
+    night_desk: [start_job]
+mcp:
+  ports: {admin: 8101, employee: 8102}
+api: {base_url: "http://127.0.0.1:8000"}
+weekly_roster:
+  # Headcount-based weekly roster limits. Read by the WEEK job kind.
+  max_week_hours: 48
+  weekly_offs: 1
+  shortfall_penalty: 100000
+auth:
+  login_attempt_limit: 5
+  login_window_seconds: 300
+  login_lockout_seconds: 300
+  session_hours: 8
+  idle_minutes: 120
+  max_sessions_per_user: 5
+  # What happens to chat threads when a session ends: delete or keep.
+  chat_threads_on_logout: delete
+contacts:
+  emergency_number: "112"
+  transport_desk: "the ShiftRoute transport desk"
+cutoffs:
+  pickup_hours: 3
+  drop_hours: 4

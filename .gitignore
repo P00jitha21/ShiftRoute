@@ -1,0 +1,12 @@
+.env
+*.db
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+data/*.csv
+data/*.sqlite*
+data/*.sqlite-shm
+data/*.sqlite-wal
+node_modules/
+web_dist/

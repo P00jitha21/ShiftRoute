@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Verify imports
+        run: python -m scripts.check_imports
+      - name: Run tests
+        env:
+          PII_KEY: ci-only-key
+          API_SECRET: ci-only-secret
+          DEMO_NOW: 2027-01-03T18:00
+          DEMO_TODAY: "2027-01-04"
+        run: python -m pytest -q
+
+  mysql:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: shiftroute
+          MYSQL_USER: shiftroute
+          MYSQL_PASSWORD: ci-password
+          MYSQL_ROOT_PASSWORD: ci-root-password
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h localhost"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run tests against MySQL
+        env:
+          PII_KEY: ci-only-key
+          API_SECRET: ci-only-secret
+          DATABASE_URL: mysql+pymysql://shiftroute:ci-password@127.0.0.1:3306/shiftroute
+          DEMO_NOW: 2027-01-03T18:00
+          DEMO_TODAY: "2027-01-04"
+        run: python -m pytest -q
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/react-app/package-lock.json
+      - name: Build the React app
+        working-directory: frontend/react-app
+        run: |
+          npm ci
+          npm run build
